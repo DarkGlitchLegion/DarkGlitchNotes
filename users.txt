@@ -1,0 +1,6 @@
+admin
+service
+operator
+support
+maintenance
+console

